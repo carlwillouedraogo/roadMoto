@@ -5,13 +5,14 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
-import java.nio.charset.StandardCharsets;
 import java.util.Date;
-import java.util.HashMap;
+
+
 import java.util.Map;
 import java.util.function.Function;
 
@@ -29,7 +30,7 @@ public class JwtService {
     }
 
     // Génère un token avec des claims personnalisés
-    public String generateToken(Map<String, Object> extractClaims, UserDetails userDetails){
+    private String construireToken(Map<String, Object> extractClaims, UserDetails userDetails){
         return Jwts.builder()
                 .claims(extractClaims) // Claims additionnels (rôles, permissions)
                 .subject(userDetails.getUsername()) // Identifiant principal
@@ -40,8 +41,11 @@ public class JwtService {
     }
 
     // Génère un token JWT pour un utilisateur authentifié
-    public String generateTokens(UserDetails u) {
-        return generateToken(new HashMap<>(), u);
+    public String genererToken(UserDetails u) {
+        Map<String, Object> roles = Map.of("roles",u.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .toList());
+        return construireToken(roles, u);
     }
 
     // Extrait un claim spécifique via une fonction d'extraction

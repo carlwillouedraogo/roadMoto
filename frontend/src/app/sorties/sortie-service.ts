@@ -1,7 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Sortie } from '../sortie-data/sortie-data';
-import { Page } from '../sortie-data/page';
+import { Sortie } from './sortie-data';
+import { Page } from './page';
 
 @Injectable({
   providedIn: 'root',
