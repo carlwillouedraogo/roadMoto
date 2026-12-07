@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { ListeSortieComponent } from './liste-sortie-component/liste-sortie-component';
+import { RouterOutlet } from '@angular/router';
+import { AppNavComponent } from './auth-service/app-nav';
 
 @Component({
-  imports: [ListeSortieComponent],
+  imports: [RouterOutlet, AppNavComponent],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

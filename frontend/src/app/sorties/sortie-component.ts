@@ -1,6 +1,6 @@
 import { Component, inject, input} from '@angular/core';
-import { SortieService } from '../sortie-service/sortie-service';
-import { Sortie } from '../sortie-data/sortie-data';
+import { SortieService } from '../sorties/sortie-service';
+import { Sortie } from '../sorties/sortie-data';
 import { MatCardModule } from '@angular/material/card';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { DatePipe } from '@angular/common';

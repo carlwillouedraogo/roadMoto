@@ -18,8 +18,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.time.OffsetDateTime;
-import java.util.HashMap;
-import java.util.Map;
 
 @Service
 public class UtilisateurService {
@@ -66,10 +64,8 @@ public class UtilisateurService {
                 )
         );
         UserDetails utilisateurDetails = (UserDetails) auth.getPrincipal();
-        Map<String, Object> claims = new HashMap<>();
-        claims.put("Role", utilisateurDetails.getAuthorities());
 
-        String jwtToken = jwtService.generateToken(claims, utilisateurDetails);
+        String jwtToken = jwtService.genererToken(utilisateurDetails);
         return new TokenResponse(jwtToken, jwtService.getExpirationMs());
     }
 

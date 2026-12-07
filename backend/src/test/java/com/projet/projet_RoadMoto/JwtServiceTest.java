@@ -38,7 +38,7 @@ class JwtServiceTest {
 
     @Test
     void genere_un_token_relisible() {
-        String token = jwtService.generateTokens(utilisateur);
+        String token = jwtService.genererToken(utilisateur);
 
         assertThat(token).isNotNull();
         assertThat(token.split("\\.")).hasSize(3);   // format JWT : header.payload.signature
@@ -47,14 +47,14 @@ class JwtServiceTest {
 
     @Test
     void valide_le_token_de_son_proprietaire() {
-        String token = jwtService.generateTokens(utilisateur);
+        String token = jwtService.genererToken(utilisateur);
         assertThat(jwtService.isTokenValid(token, utilisateur)).isTrue();
     }
 
     @Test
     void refuse_le_token_d_un_autre_utilisateur() {
         // token valide, mais émis pour un autre email que celui de l'utilisateur vérifié
-        String token = jwtService.generateTokens(utilisateur);
+        String token = jwtService.genererToken(utilisateur);
         UserDetails autre = User.builder()
                 .username("autre@example.com").password("x").authorities("ROLE_USER").build();
 
@@ -65,7 +65,7 @@ class JwtServiceTest {
     void refuse_un_token_expire() {
         // durée négative : le token est déjà expiré au moment où il est généré
         JwtService jwtExpire = new JwtService(secret, -1000L);
-        String token = jwtExpire.generateTokens(utilisateur);
+        String token = jwtExpire.genererToken(utilisateur);
 
         assertThatThrownBy(() -> jwtExpire.isTokenValid(token, utilisateur))
                 .isInstanceOf(ExpiredJwtException.class);
@@ -77,7 +77,7 @@ class JwtServiceTest {
         String autreSecret = Encoders.BASE64.encode(
                 Jwts.SIG.HS256.key().build().getEncoded());
         String tokenEtranger = new JwtService(autreSecret, 3_600_000L)
-                .generateTokens(utilisateur);
+                .genererToken(utilisateur);
 
         assertThatThrownBy(() -> jwtService.extractEmail(tokenEtranger))
                 .isInstanceOf(SignatureException.class);
