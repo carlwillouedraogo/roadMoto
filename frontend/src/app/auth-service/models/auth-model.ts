@@ -1,5 +1,3 @@
-import { Component } from '@angular/core';
-
 export interface LoginRequest {
   email: string;
   motDePasse: string;
@@ -12,5 +10,23 @@ export interface LoginResponse {
 
 export interface UserResponse {
   email: string;
-  role: string;
+  roles: string[];
+}
+
+export const NIVEAUX = ['TOURING', 'SPORT', 'SPORTIF', 'DECOUVERTE'] as const;
+export type Niveau = (typeof NIVEAUX)[number];
+
+export interface InscriptionRequest {
+  email: string;
+  motDePasse: string;
+  pseudo: string;
+  motoModele: string;
+  niveau: Niveau | '';
+}
+
+export interface InscriptionResponse {
+  id: number;
+  email: string;
+  pseudo: string;
+  niveau: Niveau;
 }
