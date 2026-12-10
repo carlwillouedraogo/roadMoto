@@ -11,6 +11,7 @@ import { AuthService } from './auth-service';
     <button (click)="authService.logout()">Se déconnecter</button>
    } @else {
     <a routerLink="/login">Se connecter</a>
+    <a routerLink="/inscription">S'inscrire</a>
    } `,
 })
 export class AppNavComponent {

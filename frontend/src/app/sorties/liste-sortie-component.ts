@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { SortieService } from './sortie-service';
 import { SortieComponent } from './sortie-component';
-import { Page } from './page';
+import { Page } from '../auth-service/models/page';
 
 @Component({
   imports: [SortieComponent],

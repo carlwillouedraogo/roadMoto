@@ -1,0 +1,13 @@
+  chore/reorganisation-backend-frontend[m
+  ci/github-actions[m
+  docs/readme[m
+  feat/cols-fermes[m
+  feat/frontend-auth[m
+* [32mfeat/frontend-inscription[m
+  feat/frontend-liste-sorties[m
+  feat/historique-sorties[m
+  feat/import-fermetures[m
+  feat/import-poi[m
+  feat/itineraires[m
+  fix/controle-capacite-concurrent[m
+  main[m
