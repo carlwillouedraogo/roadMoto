@@ -238,6 +238,7 @@ La CI exécute la même commande sur chaque pull request.
   officielle automatisée.
 - Les données de fermeture ne couvrent que les cols vérifiés au TCS, 
   donc l’absence d’avertissement ne garantit pas la praticabilité.
+- Le token est stocké en localStorage, donc exposé à une faille XSS. Un cookie httpOnly serait plus sûr mais imposerait de gérer CSRF et romprait l'absence d'état de l'API. Compromis documenté dans le README.
 
 ---
 

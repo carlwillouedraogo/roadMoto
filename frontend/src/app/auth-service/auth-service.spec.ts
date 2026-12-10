@@ -27,7 +27,7 @@ describe('AuthService', () => {
   it('peuple l_utilisateur depuis un token valide', () => {
     const service = creerService(tokenFactice());
     expect(service.user()?.email).toBe('felix@example.com');
-    expect(service.user()?.role).toContain('ROLE_USER');
+    expect(service.user()?.roles).toContain('ROLE_USER');
   });
 
   it('rejette un token expiré et le retire du stockage', () => {
